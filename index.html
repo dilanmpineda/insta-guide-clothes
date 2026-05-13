@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Instagram — Emprendimiento de Ropa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #F7F5F2;
+    --surface:   #FFFFFF;
+    --surface2:  #EFEDE8;
+    --border:    #DDD9D0;
+    --text:      #1C1A17;
+    --muted:     #7C7870;
+    --accent:    #1D3A2E;
+    --accent-mid:#2E6B50;
+    --accent-lt: #D6EAE0;
+    --tag-text:  #1D3A2E;
+    --r: 10px;
+    --rs: 6px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: var(--accent);
+    padding: 56px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,.04) 0%, transparent 60%),
+                      radial-gradient(circle at 80% 20%, rgba(255,255,255,.03) 0%, transparent 50%);
+  }
+  .hero-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #7DB89A;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    color: #FFFFFF;
+    line-height: 1.18;
+    margin-bottom: 14px;
+  }
+  .hero p {
+    font-size: 14px;
+    color: #8EC9AB;
+    max-width: 520px;
+    margin: 0 auto 24px;
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,.1);
+    color: #C8E8D8;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    border: 1px solid rgba(255,255,255,.15);
+  }
+
+  /* ── NAV ── */
+  .nav-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav {
+    display: flex;
+    gap: 0;
+    max-width: 860px;
+    margin: 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 14px 20px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  .section {
+    display: none;
+    padding-top: 36px;
+  }
+  .section.active { display: block; }
+
+  .section-intro {
+    margin-bottom: 28px;
+  }
+  .section-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .section-intro p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 600px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .card:last-child { margin-bottom: 0; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.55;
+  }
+
+  /* badges */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 99px;
+    letter-spacing: .02em;
+  }
+  .tag-green  { background: #D6EAE0; color: #1D3A2E; }
+  .tag-slate  { background: #E4E7EE; color: #2C3652; }
+  .tag-rose   { background: #F2E0E0; color: #5A1E1E; }
+  .tag-amber  { background: #F0E8D4; color: #4A2F0A; }
+  .tag-sand   { background: #EDE8DF; color: #3A3020; }
+
+  /* estructura pasos */
+  .steps { margin-bottom: 14px; }
+  .step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--surface2);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--surface2);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-body { font-size: 13px; color: var(--text); line-height: 1.55; }
+  .step-body strong { font-weight: 500; }
+  .step-body em { color: var(--muted); font-style: normal; }
+
+  /* ejemplo real — fondo oscuro + texto claro para máximo contraste */
+  .ejemplo {
+    border-radius: var(--rs);
+    padding: 14px 16px;
+    margin-top: 14px;
+  }
+  .ejemplo-lbl {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: .75;
+  }
+  .ejemplo-text {
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+
+  /* variantes de ejemplo con alto contraste */
+  .ej-green  { background: #1D3A2E; color: #D6F0E4; }
+  .ej-green  .ejemplo-lbl { color: #7DB89A; }
+  .ej-green  .ejemplo-text { color: #D6F0E4; }
+
+  .ej-slate  { background: #2C3652; color: #D8DFF0; }
+  .ej-slate  .ejemplo-lbl { color: #8A9EC8; }
+  .ej-slate  .ejemplo-text { color: #D8DFF0; }
+
+  .ej-rose   { background: #5A1E1E; color: #F5DADA; }
+  .ej-rose   .ejemplo-lbl { color: #D49090; }
+  .ej-rose   .ejemplo-text { color: #F5DADA; }
+
+  .ej-amber  { background: #4A2F0A; color: #F5E4C4; }
+  .ej-amber  .ejemplo-lbl { color: #C8A060; }
+  .ej-amber  .ejemplo-text { color: #F5E4C4; }
+
+  .ej-sand   { background: #3A3020; color: #EDE8DF; }
+  .ej-sand   .ejemplo-lbl { color: #B0A888; }
+  .ej-sand   .ejemplo-text { color: #EDE8DF; }
+
+  /* tip rows */
+  .tips { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 4px; }
+  .tip {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--surface2);
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .tip:last-child { border-bottom: none; }
+  .tip-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    opacity: .5;
+  }
+  .tip strong { font-weight: 500; }
+  .tip.bad { color: #7A2020; }
+  .tip.bad .tip-icon { opacity: 1; color: #B84040; }
+
+  /* historia secuencia */
+  .historia-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .hcard {
+    background: var(--surface2);
+    border-radius: var(--rs);
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .hcard-num { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .hcard-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .hcard-desc { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+  /* regla line */
+  .rule {
+    background: var(--surface2);
+    border-radius: var(--rs);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .rule-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* CTA grid */
+  .cta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 540px) { .cta-grid { grid-template-columns: 1fr; } }
+  .cta-card {
+    background: var(--surface2);
+    border-radius: var(--rs);
+    padding: 14px;
+  }
+  .cta-card-title { font-size: 12px; font-weight: 500; color: var(--accent); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .cta-card-list { font-size: 12px; color: var(--text); line-height: 1.7; }
+  .cta-card-list li { list-style: none; padding-left: 12px; position: relative; }
+  .cta-card-list li::before { content: '—'; position: absolute; left: 0; color: var(--muted); }
+
+  /* divider */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  /* footer */
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 32px 20px 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  /* svg icons inline */
+  .ico { display: inline-block; vertical-align: middle; }
+
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+    .hero { padding: 40px 16px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-label">Emprendimiento de ropa · Chile</p>
+  <h1>Guía de contenido<br>para Instagram</h1>
+  <p>Estructuras, ejemplos reales y fórmulas para publicaciones, Reels e Historias que generan ventas.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">Publicaciones feed</span>
+    <span class="hero-pill">Reels</span>
+    <span class="hero-pill">Historias</span>
+    <span class="hero-pill">Llamados a la acción</span>
+    <span class="hero-pill">Errores comunes</span>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <nav class="nav" role="tablist">
+    <button class="nav-btn active" onclick="show('pub', this)">Publicaciones</button>
+    <button class="nav-btn" onclick="show('reels', this)">Reels</button>
+    <button class="nav-btn" onclick="show('historias', this)">Historias</button>
+    <button class="nav-btn" onclick="show('cta', this)">Llamados a la acción</button>
+    <button class="nav-btn" onclick="show('errores', this)">Errores comunes</button>
+  </nav>
+</div>
+
+<div class="container">
+
+  <!-- ══ PUBLICACIONES ══ -->
+  <div id="sec-pub" class="section active">
+    <div class="section-intro">
+      <h2>Publicaciones de feed</h2>
+      <p>El feed es donde se vende. Estas tres fórmulas cubren el 90% de los casos que vas a necesitar.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag tag-green">Fórmula 1</span>
+        <span class="card-title">El gancho + problema + solución</span>
+      </div>
+      <p class="card-desc">La más efectiva para vender. La primera línea detiene el scroll, la segunda crea identificación, la tercera presenta la prenda como respuesta natural.</p>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><div class="step-body"><strong>Gancho (línea 1):</strong> pregunta o afirmación que funciona incluso sin ver la foto. Debe provocar algo.</div></div>
+        <div class="step"><span class="step-num">2</span><div class="step-body"><strong>Problema (líneas 2–3):</strong> describe una situación cotidiana con la que tu clienta se identifica al instante.</div></div>
+        <div class="step"><span class="step-num">3</span><div class="step-body"><strong>Solución (líneas 4–5):</strong> la prenda resuelve eso. Con detalles concretos: tela, comodidad, versatilidad.</div></div>
+        <div class="step"><span class="step-num">4</span><div class="step-body"><strong>CTA (última línea):</strong> una sola instrucción, clara y sencilla.</div></div>
+      </div>
+      <div class="ejemplo ej-green">
+        <p class="ejemplo-lbl">Ejemplo real</p>
+        <p class="ejemplo-text">¿Cuántas veces abriste el clóset y no tuviste nada que ponerte?
+
+Pasa cuando tienes mucho pero nada que combine de verdad.
+
+Esta blusa de lino va con todo lo que ya tienes: jeans, falda, pantalón de vestir. Talla única, fresca, sin arrugas.
+
+Escríbeme por WhatsApp para apartar la tuya 👇</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag tag-slate">Fórmula 2</span>
+        <span class="card-title">El antes y después (sin fotos)</span>
+      </div>
+      <p class="card-desc">Muy potente en texto. Describe cómo se siente la clienta antes de tener la prenda y cómo se siente después. Activa la imaginación sin necesitar una segunda foto.</p>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><div class="step-body"><strong>Antes:</strong> situación incómoda o duda cotidiana — escrita con empatía.</div></div>
+        <div class="step"><span class="step-num">2</span><div class="step-body"><strong>Después:</strong> cómo se siente con la prenda. Emocional y concreto a la vez.</div></div>
+        <div class="step"><span class="step-num">3</span><div class="step-body"><strong>Detalle de producto:</strong> qué la hace especial — color, tela, fit, tallas disponibles.</div></div>
+        <div class="step"><span class="step-num">4</span><div class="step-body"><strong>CTA con urgencia suave:</strong> "quedan 3 disponibles" o "despacho esta semana".</div></div>
+      </div>
+      <div class="ejemplo ej-slate">
+        <p class="ejemplo-lbl">Ejemplo real</p>
+        <p class="ejemplo-text">Antes: 20 minutos buscando algo que ponerte para salir.
+Después: te vistes en 2 minutos y sales sintiéndote bien.
+
+Este vestido midi hace eso. Cae bien en todos los cuerpos, no marca, no arruga. Lo usas a una reunión o a tomar once.
+
+Disponible en negro y camel. Quedan 4 unidades. Escríbeme 👇</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag tag-rose">Fórmula 3</span>
+        <span class="card-title">La historia personal</span>
+      </div>
+      <p class="card-desc">Humaniza la marca. Cuenta algo real: por qué elegiste esa prenda, cómo te fue usándola, qué te dijeron. Genera confianza sin vender directamente — y vende igual.</p>
+      <div class="ejemplo ej-rose">
+        <p class="ejemplo-lbl">Ejemplo real</p>
+        <p class="ejemplo-text">La semana pasada fui a una reunión con esta chaqueta y me preguntaron tres veces dónde la compré.
+
+La tengo hace dos semanas y ya la usé con jeans, con vestido y con pantalón. Siempre queda bien.
+
+La traje porque yo misma quería una así. Si quieres la tuya, escríbeme 👇</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Reglas del caption que nunca fallan</span></div>
+      <div class="tips">
+        <div class="tip">
+          <svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l1.5 4.5H16l-3.7 2.7 1.4 4.3L10 11l-3.7 2.5 1.4-4.3L4 6.5h4.5z"/></svg>
+          <span><strong>Primera línea sin preámbulo.</strong> Nunca empieces con "Hola a todas!" — eso va directo al olvido. El gancho es la primera palabra.</span>
+        </div>
+        <div class="tip">
+          <svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l1.5 4.5H16l-3.7 2.7 1.4 4.3L10 11l-3.7 2.5 1.4-4.3L4 6.5h4.5z"/></svg>
+          <span><strong>Párrafos cortos.</strong> Máximo 2–3 líneas por bloque. El texto largo en un solo bloque no se lee en el celular.</span>
+        </div>
+        <div class="tip">
+          <svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l1.5 4.5H16l-3.7 2.7 1.4 4.3L10 11l-3.7 2.5 1.4-4.3L4 6.5h4.5z"/></svg>
+          <span><strong>Un solo CTA al final.</strong> "Comenta, guarda, comparte y escríbeme" confunde. Una sola instrucción, en la última línea, sola.</span>
+        </div>
+        <div class="tip">
+          <svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l1.5 4.5H16l-3.7 2.7 1.4 4.3L10 11l-3.7 2.5 1.4-4.3L4 6.5h4.5z"/></svg>
+          <span><strong>Los hashtags van al final o en el primer comentario.</strong> Nunca en medio del texto. 10–15 es suficiente; combina masivos (#modachile) con de nicho (#tiendaonlinechile).</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ REELS ══ -->
+  <div id="sec-reels" class="section">
+    <div class="section-intro">
+      <h2>Reels</h2>
+      <p>El formato con mayor alcance orgánico en Instagram. Tres estructuras que funcionan sin equipo ni producción cara.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag tag-green">Reel de producto</span>
+        <span class="card-title">El outfit reveal</span>
+      </div>
+      <p class="card-desc">El formato con más conversiones. Empieza con la prenda colgada o doblada, termina con ella puesta. Simple, directo y funciona grabado con el celular.</p>
+      <div class="steps">
+        <div class="step"><span class="step-num">0–3s</span><div class="step-body"><strong>Gancho visual:</strong> texto en pantalla que detenga el scroll. <em>Ej: "Esta blusa tiene 3 días y ya la pediste 12 personas"</em></div></div>
+        <div class="step"><span class="step-num">3–8s</span><div class="step-body"><strong>Detalle de prenda:</strong> toma de cerca a la tela, costuras, color. Sin hablar, solo música.</div></div>
+        <div class="step"><span class="step-num">8–15s</span><div class="step-body"><strong>Outfit completo:</strong> cómo se ve puesta. Dar vuelta, mostrar espalda, frente y perfil.</div></div>
+        <div class="step"><span class="step-num">15–20s</span><div class="step-body"><strong>Texto final en pantalla:</strong> precio + "escríbeme" — que aparezca en el video, no solo en el caption.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag tag-slate">Reel de valor</span>
+        <span class="card-title">"3 formas de usar..."</span>
+      </div>
+      <p class="card-desc">No vende directamente pero genera guardados y compartidos — las métricas que más mueve el algoritmo. Muestra una prenda en 3 combinaciones distintas.</p>
+      <div class="ejemplo ej-slate">
+        <p class="ejemplo-lbl">Caption para este reel</p>
+        <p class="ejemplo-text">3 looks con la misma falda 🖤
+
+1. Con polera blanca para el día a día
+2. Con blusa de seda para salir en la noche
+3. Con sweater oversize para el finde
+
+¿Cuál es tu favorito? Comenta abajo 👇
+
+(disponible en 3 colores — escríbeme para apartar)</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag tag-amber">Reel de confianza</span>
+        <span class="card-title">Detrás de escena</span>
+      </div>
+      <p class="card-desc">Muestra el proceso: cómo llega el stock, cómo empacas, cómo preparas un pedido. Humaniza sin esfuerzo de producción y genera mucha confianza.</p>
+      <div class="ejemplo ej-amber">
+        <p class="ejemplo-lbl">Textos en pantalla (sin hablar)</p>
+        <p class="ejemplo-text">Pantalla 1 → "Llegó el nuevo pedido 📦"
+Pantalla 2 → "Revisando cada prenda antes de subir"
+Pantalla 3 → "Esta quedó perfecta"
+Pantalla 4 → "Ya disponible — escríbeme"</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Claves técnicas para Reels</span></div>
+      <div class="tips">
+        <div class="tip"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l2.5 2.5"/></svg><span><strong>Duración ideal:</strong> 7–15 segundos para producto. 20–30 segundos para tutoriales o valor. Más largo = más abandono.</span></div>
+        <div class="tip"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l2.5 2.5"/></svg><span><strong>Texto en pantalla siempre:</strong> el 85% de los videos en Instagram se ven sin sonido. El texto es obligatorio.</span></div>
+        <div class="tip"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l2.5 2.5"/></svg><span><strong>Música de tendencia:</strong> usa audios populares desde la biblioteca de Instagram. El algoritmo lo favorece.</span></div>
+        <div class="tip"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l2.5 2.5"/></svg><span><strong>Portada con texto:</strong> el thumbnail del Reel en el feed debe tener texto visible — es lo primero que ve quien llega a tu perfil.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ HISTORIAS ══ -->
+  <div id="sec-historias" class="section">
+    <div class="section-intro">
+      <h2>Historias</h2>
+      <p>Las historias son para conversar, no para vender directamente. Cada interacción es una puerta abierta a una venta.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">Secuencia de 5 pantallas — la más efectiva</span></div>
+      <p class="card-desc">No publiques una sola historia suelta. Publica siempre en secuencia. Cada pantalla tiene un rol específico.</p>
+      <div class="historia-grid">
+        <div class="hcard"><p class="hcard-num">Historia 1</p><p class="hcard-title">El gancho</p><p class="hcard-desc">Pregunta o afirmación que genera curiosidad. "Te muestro lo que llegó hoy 👀"</p></div>
+        <div class="hcard"><p class="hcard-num">Historia 2</p><p class="hcard-title">La prenda</p><p class="hcard-desc">Foto o video limpio, buena luz. Sin texto que tape la prenda.</p></div>
+        <div class="hcard"><p class="hcard-num">Historia 3</p><p class="hcard-title">El detalle</p><p class="hcard-desc">Toma de cerca: tela, color real, costuras. Genera confianza.</p></div>
+        <div class="hcard"><p class="hcard-num">Historia 4</p><p class="hcard-title">La interacción</p><p class="hcard-desc">Encuesta: "¿Te la llevarías?" Sí / No. Fuerza el tap y activa el algoritmo.</p></div>
+        <div class="hcard"><p class="hcard-num">Historia 5</p><p class="hcard-title">El cierre</p><p class="hcard-desc">Precio + tallas + sticker de link directo a WhatsApp.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag tag-rose">Urgencia real</span>
+        <span class="card-title">Secuencia para mover stock rápido</span>
+      </div>
+      <p class="card-desc">Para cuando quedan pocas unidades. Funciona bien a final de mes o antes de recibir nueva colección.</p>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><div class="step-body"><em>"Quedan solo 3 de esta..."</em> — foto de la prenda.</div></div>
+        <div class="step"><span class="step-num">2</span><div class="step-body"><em>"Y no voy a reponer este color"</em> — toma de detalle cercano.</div></div>
+        <div class="step"><span class="step-num">3</span><div class="step-body">Encuesta: <em>"¿La habías visto antes?" Sí / Era nueva para mí</em></div></div>
+        <div class="step"><span class="step-num">4</span><div class="step-body"><em>"Precio: $XX.000 — despacho hoy si escribes antes de las 14:00"</em></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="tag tag-sand">Comunidad</span>
+        <span class="card-title">Historias que llenan el DM</span>
+      </div>
+      <p class="card-desc">No venden directamente pero generan conversaciones — y cada conversación es una oportunidad de venta. Publicar al menos 2 por semana.</p>
+      <div class="tips">
+        <div class="tip"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10a8 8 0 1016 0A8 8 0 002 10zm8-3v3l2 2"/></svg><span><strong>Encuesta de preferencia:</strong> "¿Cuál te gusta más?" con dos fotos de prendas distintas.</span></div>
+        <div class="tip"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10a8 8 0 1016 0A8 8 0 002 10zm8-3v3l2 2"/></svg><span><strong>Caja de preguntas:</strong> "Pregúntame lo que quieras sobre tallas, telas o envíos" — genera confianza y despeja dudas antes de comprar.</span></div>
+        <div class="tip"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10a8 8 0 1016 0A8 8 0 002 10zm8-3v3l2 2"/></svg><span><strong>Slider de reacción:</strong> foto de prenda nueva + "¿Qué tan obsesionada estás?" con slider de corazón.</span></div>
+        <div class="tip"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10a8 8 0 1016 0A8 8 0 002 10zm8-3v3l2 2"/></svg><span><strong>Cuenta regresiva:</strong> "Nuevo stock llega el viernes" — las seguidoras reciben notificación automática cuando se acaba el contador.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CTA ══ -->
+  <div id="sec-cta" class="section">
+    <div class="section-intro">
+      <h2>Llamados a la acción</h2>
+      <p>El CTA es la diferencia entre una publicación bonita y una que vende. Una sola instrucción, al final, siempre.</p>
+    </div>
+
+    <div class="card">
+      <div class="rule">
+        <span class="rule-icon">☝️</span>
+        <span><strong>Regla de oro:</strong> una sola acción por publicación. "Comenta, guarda, comparte y escríbeme" paraliza. Elige la acción más importante según tu objetivo del día.</span>
+      </div>
+      <div class="cta-grid">
+        <div class="cta-card">
+          <p class="cta-card-title">Para vender</p>
+          <ul class="cta-card-list">
+            <li>"Escríbeme por WhatsApp para apartar"</li>
+            <li>"Manda un DM con tu talla"</li>
+            <li>"Responde esta historia para reservar"</li>
+          </ul>
+        </div>
+        <div class="cta-card">
+          <p class="cta-card-title">Para guardados</p>
+          <ul class="cta-card-list">
+            <li>"Guarda esto para cuando lo necesites"</li>
+            <li>"Guárdalo para no perder el look"</li>
+            <li>"Guarda para tenerlo presente"</li>
+          </ul>
+        </div>
+        <div class="cta-card">
+          <p class="cta-card-title">Para comentarios</p>
+          <ul class="cta-card-list">
+            <li>"¿Con qué lo combinarías tú?"</li>
+            <li>"Comenta tu color favorito"</li>
+            <li>"¿Cuál llevarías — A o B?"</li>
+          </ul>
+        </div>
+        <div class="cta-card">
+          <p class="cta-card-title">Para compartir</p>
+          <ul class="cta-card-list">
+            <li>"Mándaselo a alguien que lo necesita"</li>
+            <li>"Etiqueta a tu amiga fashionista"</li>
+            <li>"Comparte si esto te pasa"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">Urgencia real — sin mentir</span></div>
+      <p class="card-desc">La urgencia funciona solo cuando es verdadera. Inventarla puede dar una venta hoy, pero daña la confianza para siempre.</p>
+      <div class="tips">
+        <div class="tip"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#2E6B50" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg><span>"Quedan 2 en talla M" — si es real, ponlo siempre. Es el CTA más efectivo que existe.</span></div>
+        <div class="tip"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#2E6B50" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg><span>"Despacho hoy si escribes antes de las 14:00" — crea acción inmediata con algo concreto.</span></div>
+        <div class="tip"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#2E6B50" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg><span>"No repongo este color" — genera decisión sin necesidad de presionar.</span></div>
+        <div class="tip bad"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#B84040" stroke-width="2"><path d="M6 6l8 8M14 6l-8 8"/></svg><span>"¡Últimas unidades!" cuando tienes 50 — la gente lo nota. Perder confianza es perder ventas futuras.</span></div>
+        <div class="tip bad"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#B84040" stroke-width="2"><path d="M6 6l8 8M14 6l-8 8"/></svg><span>"Oferta solo hoy" cada semana — cuando todo es urgente, nada lo es.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ERRORES ══ -->
+  <div id="sec-errores" class="section">
+    <div class="section-intro">
+      <h2>Errores comunes</h2>
+      <p>Los más frecuentes al empezar. Conocerlos de antemano ahorra meses de aprendizaje.</p>
+    </div>
+
+    <div class="card">
+      <div class="tips">
+        <div class="tip bad"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#B84040" stroke-width="2"><path d="M6 6l8 8M14 6l-8 8"/></svg><div><strong>Caption vacío o solo precio.</strong> "Blusa $18.990 ✨" no vende. Necesita contexto emocional, descripción y un CTA.</div></div>
+        <div class="tip bad"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#B84040" stroke-width="2"><path d="M6 6l8 8M14 6l-8 8"/></svg><div><strong>Primera línea débil.</strong> "Hola a todas! Hoy les traigo..." — nadie llega al segundo párrafo. El gancho va en la primera línea, sin preámbulo.</div></div>
+        <div class="tip bad"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#B84040" stroke-width="2"><path d="M6 6l8 8M14 6l-8 8"/></svg><div><strong>Fotos con mala iluminación.</strong> La luz oscura o amarilla hace que la prenda se vea de menor calidad. Luz natural de ventana siempre que sea posible.</div></div>
+        <div class="tip bad"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#B84040" stroke-width="2"><path d="M6 6l8 8M14 6l-8 8"/></svg><div><strong>Publicar y desaparecer.</strong> Los primeros 30 minutos tras publicar son claves. Responde comentarios, sube historias, genera actividad — el algoritmo lo mide.</div></div>
+        <div class="tip bad"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#B84040" stroke-width="2"><path d="M6 6l8 8M14 6l-8 8"/></svg><div><strong>Inconsistencia.</strong> Publicar 5 días seguidos y desaparecer 2 semanas. Es mejor 3 publicaciones semanales estables que rachas irregulares.</div></div>
+        <div class="tip bad"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#B84040" stroke-width="2"><path d="M6 6l8 8M14 6l-8 8"/></svg><div><strong>No responder DM rápido.</strong> Si alguien escribe interesada y demoras más de 2 horas, la venta se pierde. Activa notificaciones de Instagram y WhatsApp Business.</div></div>
+        <div class="tip bad"><svg class="tip-icon" viewBox="0 0 20 20" fill="none" stroke="#B84040" stroke-width="2"><path d="M6 6l8 8M14 6l-8 8"/></svg><div><strong>Solo publicar productos.</strong> El feed que solo muestra prendas con precio se siente como catálogo, no como marca. Intercalar contenido de valor y personal.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">La mezcla de contenido ideal por semana</span></div>
+      <p class="card-desc">Para no aburrir ni parecer solo una tienda.</p>
+      <div class="steps">
+        <div class="step"><span class="step-num">40%</span><div class="step-body"><strong>Contenido de producto</strong> — fotos y Reels de prendas con captions que usan las fórmulas de venta.</div></div>
+        <div class="step"><span class="step-num">30%</span><div class="step-body"><strong>Contenido de valor</strong> — "cómo combinar", "qué llevar a...", tips de moda para tu nicho.</div></div>
+        <div class="step"><span class="step-num">20%</span><div class="step-body"><strong>Contenido personal</strong> — historia de la marca, detrás de escena, por qué elegiste esa prenda.</div></div>
+        <div class="step"><span class="step-num">10%</span><div class="step-body"><strong>Testimonios y reseñas</strong> — fotos de clientas con sus compras. Pedir siempre que las compartan.</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Guía de contenido Instagram para emprendimiento de ropa · Chile</p>
+  <p style="margin-top:4px; font-size:11px;">Sin publicidad · Sin datos personales · Para uso libre</p>
+</footer>
+
+<script>
+  function show(name, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + name).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.nav-wrap').offsetTop - 4, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
